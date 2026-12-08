@@ -16,12 +16,11 @@
 💍 **Make the gems in your rings count.** Apothic Accessories Fix is a NeoForge mod for Minecraft 1.21.1 (Java 21) that
 makes Apotheosis gems and affixes in accessory slots work like they do on armor.
 
-> **Work in progress.** I'm still building this mod. Right now it is only the project base and changes nothing in the
-> game yet.
+> **Server-side.** All of the logic runs on the server. Players who join don't need the mod.
 
 Apotheosis runs most gem and affix effects only for the items in your hands and armor slots. On a ring, a necklace or
 any other accessory, only the attribute bonuses work; damage reduction, on-hit and when-hit effects and protection are
-lost. I want these effects to work there exactly like they do on armor, no more and no less.
+lost. With this mod they work there exactly like they do on armor, no more and no less.
 
 ## Screenshots
 
@@ -29,14 +28,23 @@ lost. I want these effects to work there exactly like they do on armor, no more 
 
 ## How it works
 
-All of the logic runs on the server. There is no client code and there are no network packets.
+Apotheosis goes through the hand and armor slots when somebody takes damage or hits something. I do the same for the
+accessories right next to it, with the same calls to the gems and affixes, so values and cooldowns stay exactly the same.
 
-<!-- Details will be added later. -->
+- **Which slots count:** the accessory slots that are registered with Apothic Attributes, e.g. by Apothic Compats. An item
+  counts in a slot if its attribute bonuses would work there too. A ring in a ring slot counts, a ring in the general
+  curio slot doesn't. Cosmetic slots never count.
+- **Every item counts once**, and everything Apotheosis already handles itself (hands and armor) is left alone.
+- **Cheap:** mobs without accessory slots are skipped right away.
+- If the slots of some mod can't be read, they are turned off with one message in the log and the game keeps running.
+
+There is no client code and there are no network packets.
 
 ## Installation
 
 1. Install NeoForge `21.1` (`21.1.265` or newer) for Minecraft `1.21.1`.
-2. Install Apotheosis with its required mods, plus Curios or Accessories and Apothic Compats for the accessory slots.
+2. Install Apotheosis with its required mods, plus Apothic Compats and Curios for the accessory slots. Accessories is
+   optional on top, with its Compatibility Layer.
 3. Put the mod's jar into the `mods` folder of the **server**. Players who join don't need it. For singleplayer, put it
    into the `mods` folder of your game.
 
@@ -51,34 +59,62 @@ All of the logic runs on the server. There is no client code and there are no ne
 
 ## What it does
 
-- **Damage reduction** from gems and affixes on accessories (*planned*)
-- **On-hit and when-hit effects** from gems and affixes on accessories (*planned*)
-- **Protection** from gems and affixes on accessories (*planned*)
+- **Damage reduction** from gems and affixes works on accessories. A perfect Molten Breach gem in a ring takes 10 % off
+  fire damage.
+- **On-hit and when-hit effects** work on accessories, in melee and with projectiles. A gem in a ring can poison your
+  target or give you a buff when you get hit.
+- **Protection points** from gems and affixes work on accessories. Apotheosis itself has no gem or affix with them, but
+  add-ons can.
 
 Attribute bonuses on accessories already work without this mod, so it leaves them alone. It adds no gems, affixes or
 data of its own.
 
+Good to know, because it works like this on armor too:
+
+- The cooldown of an effect is stored on whoever gets the effect. With "on hit" gems every enemy has its own cooldown.
+- The same gem in two rings shares its cooldown if it sits in the same socket position in both. In different positions
+  each one has its own.
+- Spells from Spell Engine don't trigger on-hit gems, neither on armor nor on accessories.
+
 ## Configuration
 
-<!-- Will be added later. Planned: one switch per kind of effect. -->
+Common config `config/apothic_accessories_fix-common.toml`. The server's file counts, in singleplayer your own.
+
+| Section | Option | Meaning |
+|---|---|---|
+| `effects` | `damageReduction` | Damage reduction on accessories (default `true`) |
+| `effects` | `hitEffects` | Effects on accessories that trigger when the wearer hits something or gets hit (default `true`) |
+| `effects` | `damageProtection` | Protection points on accessories (default `true`) |
+
+Attribute bonuses always work, no matter what is set here.
 
 ## Data-driven customization
 
-<!-- Will be added later. -->
+The mod has no data files. Change the gems and affixes themselves with a datapack for Apotheosis, e.g. values, cooldowns
+and which accessory categories a gem works on.
 
 ## Mod compatibility
 
-<!-- Will be added later. -->
+- **Apothic Compats** adds the accessory categories and slots for Apotheosis, so this is the mod you want next to mine.
+  It needs Curios.
+- **Curios** alone works.
+- **Accessories** works through its Compatibility Layer together with Curios.
+- **Apothic Attributes** keeps handling the attribute bonuses on accessories. Other mods that register their own slots
+  with it are supported too.
 
 ## Project layout
 
 | Package | Content |
 |---|---|
-| `com.drehverschluss.apothic_accessories_fix` | `ApothicAccessoriesFix` (entry point) |
+| `com.drehverschluss.apothic_accessories_fix` | `ApothicAccessoriesFix` (entry point), `Config`, `AccessoryEffects` (the calls to gems and affixes) |
+| `slots` | `AccessoryItems` finds the accessories that count |
+| `compat.curios` | Reads the Curios slots; only loaded when Curios is installed |
+| `mixin` | Hooks into the same two vanilla methods as Apotheosis (hit effects, protection points) |
 
 ## Development
 
-Requires Java 21. No local jars are needed to build.
+Requires Java 21. Apotheosis, Apothic Attributes and Placebo come from the Shadows of Fire Maven and Curios from the
+Modrinth Maven (all compile only), so no local jars are needed to build.
 
 For the dev runs, every jar in `libs/test/` (git-ignored) is added via `localRuntime`. Apotheosis, Apothic Attributes
 and Placebo have to be in there, otherwise the game stops with a missing dependency.
@@ -94,7 +130,10 @@ With a `local.properties` (see [local.properties.example](local.properties.examp
 
 ### Testing
 
-<!-- Will be added later. -->
+1. `runClient` with the mods from the table above in `libs/test/`, survival mode.
+2. Put a Molten Breach gem into a ring, wear it and compare `/damage @s 10 minecraft:on_fire` with and without the ring.
+3. Put the ring into a cosmetic slot: it no longer helps.
+4. Switch the options in the config off one by one.
 
 ## License and credits
 

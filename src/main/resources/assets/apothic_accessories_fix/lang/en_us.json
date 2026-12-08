@@ -1,1 +1,14 @@
-{}
+{
+  "apothic_accessories_fix.configuration.title": "Apothic Accessories Fix",
+  "apothic_accessories_fix.configuration.section.apothic.accessories.fix.common.toml": "Settings",
+  "apothic_accessories_fix.configuration.section.apothic.accessories.fix.common.toml.title": "Apothic Accessories Fix",
+  "apothic_accessories_fix.configuration.effects": "Effects on accessories",
+  "apothic_accessories_fix.configuration.effects.button": "Edit",
+  "apothic_accessories_fix.configuration.effects.tooltip": "Which effects of Apotheosis gems and affixes work in accessory slots. Attribute bonuses always work.",
+  "apothic_accessories_fix.configuration.damageReduction": "Damage reduction",
+  "apothic_accessories_fix.configuration.damageReduction.tooltip": "Damage reduction, e.g. less fire damage from a Molten Breach gem in a ring.",
+  "apothic_accessories_fix.configuration.hitEffects": "Hit effects",
+  "apothic_accessories_fix.configuration.hitEffects.tooltip": "Effects that trigger when the wearer hits something or gets hit. Cooldowns work exactly like on armor.",
+  "apothic_accessories_fix.configuration.damageProtection": "Protection points",
+  "apothic_accessories_fix.configuration.damageProtection.tooltip": "The same points the Protection enchantment gives. Only add-ons use them, no gem or affix of Apotheosis itself."
+}

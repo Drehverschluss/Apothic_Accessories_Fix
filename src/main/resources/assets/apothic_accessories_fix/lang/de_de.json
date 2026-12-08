@@ -1,1 +1,14 @@
-{}
+{
+  "apothic_accessories_fix.configuration.title": "Apothic Accessories Fix",
+  "apothic_accessories_fix.configuration.section.apothic.accessories.fix.common.toml": "Einstellungen",
+  "apothic_accessories_fix.configuration.section.apothic.accessories.fix.common.toml.title": "Apothic Accessories Fix",
+  "apothic_accessories_fix.configuration.effects": "Effekte an Accessories",
+  "apothic_accessories_fix.configuration.effects.button": "Bearbeiten",
+  "apothic_accessories_fix.configuration.effects.tooltip": "Welche Effekte von Apotheosis-Edelsteinen und -Affixen in Accessory-Slots wirken. Attribut-Boni wirken immer.",
+  "apothic_accessories_fix.configuration.damageReduction": "Schadensreduktion",
+  "apothic_accessories_fix.configuration.damageReduction.tooltip": "Schadensreduktion, z. B. weniger Feuerschaden durch einen Edelstein im Ring.",
+  "apothic_accessories_fix.configuration.hitEffects": "Treffer-Effekte",
+  "apothic_accessories_fix.configuration.hitEffects.tooltip": "Effekte, die auslösen, wenn der Träger trifft oder getroffen wird. Abklingzeiten wie bei der Rüstung.",
+  "apothic_accessories_fix.configuration.damageProtection": "Schutzpunkte",
+  "apothic_accessories_fix.configuration.damageProtection.tooltip": "Dieselben Punkte, die die Verzauberung Schutz gibt. Nur Addons nutzen sie, kein Edelstein oder Affix von Apotheosis selbst."
+}

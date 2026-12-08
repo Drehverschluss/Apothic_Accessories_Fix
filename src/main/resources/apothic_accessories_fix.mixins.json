@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.drehverschluss.apothic_accessories_fix.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "DamageProtectionMixin",
+    "EnchantmentHelperMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8.5"
+}

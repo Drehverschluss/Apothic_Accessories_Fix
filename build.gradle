@@ -17,6 +17,33 @@ tasks.named('wrapper', Wrapper).configure {
 version = mod_version
 group = mod_group_id
 
+repositories {
+    // Apotheosis, Apothic Attributes, Placebo (compile only)
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Shadows of Fire'
+                url = 'https://maven.shadowsoffire.dev/releases/'
+            }
+        }
+        filter {
+            includeGroup 'dev.shadowsoffire'
+        }
+    }
+    // Curios (compile only)
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'Modrinth'
+                url = 'https://api.modrinth.com/maven'
+            }
+        }
+        filter {
+            includeGroup 'maven.modrinth'
+        }
+    }
+}
+
 base {
     archivesName = mod_id
 }
@@ -95,8 +122,23 @@ configurations {
 }
 
 dependencies {
+    // Required at runtime, compiled against only, never bundled. Placebo is only needed for the API of Apotheosis.
+    compileOnly("dev.shadowsoffire:Apotheosis:${apotheosis_version}") {
+        transitive = false
+    }
+    compileOnly("dev.shadowsoffire:ApothicAttributes:${apothic_attributes_version}") {
+        transitive = false
+    }
+    compileOnly("dev.shadowsoffire:Placebo:${placebo_version}") {
+        transitive = false
+    }
+    // Optional Curios integration: compiled against only.
+    compileOnly("maven.modrinth:curios:${curios_version}") {
+        transitive = false
+    }
+
     // Dev-only test environment: Apotheosis and the accessory mods, see libs/test/ (git-ignored).
-    // Not compiled against, not published with the mod jar.
+    // Not published with the mod jar.
     // Not in the pack runs: there every mod comes from the mirror's mods folder.
     if (!packRun) localRuntime fileTree(dir: 'libs/test', include: '*.jar')
 }
