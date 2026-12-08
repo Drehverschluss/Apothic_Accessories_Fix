@@ -1,6 +1,161 @@
 plugins {
-    // see https://maven.fabricmc.net/fabric-loom/fabric-loom.gradle.plugin/maven-metadata.xml for new versions
-    id 'net.fabricmc.fabric-loom' version '1.18.1' apply false
-    // see https://projects.neoforged.net/neoforged/moddevgradle for new versions
-    id 'net.neoforged.moddev' version '2.0.147' apply false
+    id 'java-library'
+    id 'maven-publish'
+    id 'net.neoforged.moddev' version '2.0.148'
+    id 'idea'
+}
+
+tasks.named('wrapper', Wrapper).configure {
+    // Define wrapper values here so as to not have to always do so when updating gradlew.properties.
+    // Switching this to Wrapper.DistributionType.ALL will download the full gradle sources that comes with
+    // documentation attached on cursor hover of gradle classes and methods. However, this comes with increased
+    // file size for Gradle. If you do switch this to ALL, run the Gradle wrapper task twice afterwards.
+    // (Verify by checking gradle/wrapper/gradle-wrapper.properties to see if distributionUrl now points to `-all`)
+    distributionType = Wrapper.DistributionType.BIN
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+// Local, uncommitted settings (local.properties): packMirror = folder of the pack mirror with client/ and server/ inside.
+// Only then the runs packClient and packServer exist (the whole modpack as game folder, see local.properties.example).
+def localProps = new Properties()
+def localFile = file('local.properties')
+if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
+def packMirror = localProps.getProperty('packMirror')
+// the pack runs take every mod from the mirror's mods folder, so the test mods in libs/test stay out of them
+def packRun = gradle.startParameter.taskNames.any { it.toLowerCase(Locale.ROOT).contains('pack') }
+
+// Mojang ships Java 21 to end users in 1.21.1, so mods should target Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    // Specify the version of NeoForge to use.
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    runs {
+        // game directory run/
+        client {
+            client()
+        }
+
+        server {
+            server()
+            gameDirectory = project.file('run-server')
+            programArgument '--nogui'
+        }
+
+        if (packMirror != null) {
+            // the modpack as game folder (memory and GC like the CurseForge instance); window like a maximized one at 1920x1080
+            packClient {
+                client()
+                gameDirectory = file("${packMirror}/client")
+                jvmArguments.addAll '-Xmx12000M', '-XX:+UseZGC', '-XX:+ZGenerational', '-XX:SoftMaxHeapSize=10000M'
+                programArguments.addAll '--width', '1920', '--height', '1017'
+            }
+            packServer {
+                server()
+                gameDirectory = file("${packMirror}/server")
+                programArgument '--nogui'
+                jvmArguments.addAll '-Xmx12000M', '-XX:+UseZGC', '-XX:+ZGenerational', '-XX:SoftMaxHeapSize=10000M'
+            }
+        }
+
+        // applies to all the run configs above
+        configureEach {
+            // the pack runs log less (more than 400 mods): no registry marker, INFO on the console
+            if (!name.startsWith('pack')) systemProperty 'forge.logging.markers', 'REGISTRIES'
+            logLevel = name.startsWith('pack') ? org.slf4j.event.Level.INFO : org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        // define mod <-> source bindings
+        "${mod_id}" {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+// Sets up a dependency configuration called 'localRuntime'.
+// This configuration should be used instead of 'runtimeOnly' to declare
+// a dependency that will be present for runtime testing but that is
+// "optional", meaning it will not be pulled by dependents of this mod.
+configurations {
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Dev-only test environment: Apotheosis and the accessory mods, see libs/test/ (git-ignored).
+    // Not compiled against, not published with the mod jar.
+    // Not in the pack runs: there every mod comes from the mirror's mods folder.
+    if (!packRun) localRuntime fileTree(dir: 'libs/test', include: '*.jar')
+}
+
+// This block of code expands all declared replace properties in the specified resource targets.
+// A missing property will result in an error. Properties are expanded using ${} Groovy notation.
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : minecraft_version,
+            minecraft_version_range: minecraft_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+// Include the output of "generateModMetadata" as an input directory for the build
+// this works with both building through Gradle and the IDE.
+sourceSets.main.resources.srcDir generateModMetadata
+// To avoid having to run "generateModMetadata" manually, make it run on every project reload
+neoForge.ideSyncTask generateModMetadata
+
+// Local publishing using the maven-publish plugin (into repo/, git-ignored)
+publishing {
+    publications {
+        register('mavenJava', MavenPublication) {
+            artifactId = mod_id // the project name has spaces
+            from components.java
+        }
+    }
+    repositories {
+        maven {
+            url "file://${project.projectDir}/repo"
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+}
+
+// Ship the license inside the mod jar.
+tasks.named('jar', Jar) {
+    from(rootProject.file('LICENSE'))
+}
+
+// IDEA no longer automatically downloads sources/javadoc jars for dependencies, so we need to explicitly enable the behavior.
+idea {
+    module {
+        downloadSources = true
+        downloadJavadoc = true
+    }
 }
