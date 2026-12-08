@@ -6,6 +6,9 @@ issueTrackerURL="https://github.com/Drehverschluss/Apothic_Accessories_Fix/issue
 [[mixins]]
 config="${mod_id}.mixins.json"
 
+[[mixins]]
+config="${mod_id}.optional.mixins.json"
+
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"

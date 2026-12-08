@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "package": "com.drehverschluss.apothic_accessories_fix.mixin.optional",
+  "plugin": "com.drehverschluss.apothic_accessories_fix.OptionalMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AccessoryAttributeBuilderMixin",
+    "CuriosCompatMixin"
+  ],
+  "minVersion": "0.8.5"
+}

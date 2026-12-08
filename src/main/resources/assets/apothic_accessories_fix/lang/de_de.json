@@ -10,5 +10,12 @@
   "apothic_accessories_fix.configuration.hitEffects": "Treffer-Effekte",
   "apothic_accessories_fix.configuration.hitEffects.tooltip": "Effekte, die auslösen, wenn der Träger trifft oder getroffen wird. Abklingzeiten wie bei der Rüstung.",
   "apothic_accessories_fix.configuration.damageProtection": "Schutzpunkte",
-  "apothic_accessories_fix.configuration.damageProtection.tooltip": "Dieselben Punkte, die die Verzauberung Schutz gibt. Nur Addons nutzen sie, kein Edelstein oder Affix von Apotheosis selbst."
+  "apothic_accessories_fix.configuration.damageProtection.tooltip": "Dieselben Punkte, die die Verzauberung Schutz gibt. Nur Addons nutzen sie, kein Edelstein oder Affix von Apotheosis selbst.",
+  "apothic_accessories_fix.configuration.attributes": "Attribut-Boni",
+  "apothic_accessories_fix.configuration.attributes.button": "Bearbeiten",
+  "apothic_accessories_fix.configuration.attributes.tooltip": "Korrekturen für Attribut-Boni an Accessories, die verloren gehen oder stehen bleiben. Sie bringen keine eigenen Boni und ändern keine Werte.",
+  "apothic_accessories_fix.configuration.stackEqualBonuses": "Gleiche Boni stapeln",
+  "apothic_accessories_fix.configuration.stackEqualBonuses.tooltip": "Derselbe Edelstein- oder Affix-Bonus auf zwei Accessories derselben Art (z. B. zwei Ringen) zählt doppelt, wie bei zwei Rüstungsteilen.",
+  "apothic_accessories_fix.configuration.fixSimultaneousChanges": "Gleichzeitigen Wechsel korrigieren",
+  "apothic_accessories_fix.configuration.fixSimultaneousChanges.tooltip": "Nur mit der Mod Accessories: Wechseln mehrere Accessories im selben Tick, fehlt kein Bonus und keiner bleibt stehen."
 }

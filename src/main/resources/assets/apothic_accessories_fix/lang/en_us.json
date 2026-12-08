@@ -10,5 +10,12 @@
   "apothic_accessories_fix.configuration.hitEffects": "Hit effects",
   "apothic_accessories_fix.configuration.hitEffects.tooltip": "Effects that trigger when the wearer hits something or gets hit. Cooldowns work exactly like on armor.",
   "apothic_accessories_fix.configuration.damageProtection": "Protection points",
-  "apothic_accessories_fix.configuration.damageProtection.tooltip": "The same points the Protection enchantment gives. Only add-ons use them, no gem or affix of Apotheosis itself."
+  "apothic_accessories_fix.configuration.damageProtection.tooltip": "The same points the Protection enchantment gives. Only add-ons use them, no gem or affix of Apotheosis itself.",
+  "apothic_accessories_fix.configuration.attributes": "Attribute bonuses",
+  "apothic_accessories_fix.configuration.attributes.button": "Edit",
+  "apothic_accessories_fix.configuration.attributes.tooltip": "Fixes for attribute bonuses on accessories that get lost or stay behind. They add no bonuses of their own and change no values.",
+  "apothic_accessories_fix.configuration.stackEqualBonuses": "Equal bonuses stack",
+  "apothic_accessories_fix.configuration.stackEqualBonuses.tooltip": "The same gem or affix bonus on two accessories of the same type (e.g. two rings) counts twice, like on two pieces of armor.",
+  "apothic_accessories_fix.configuration.fixSimultaneousChanges": "Fix simultaneous changes",
+  "apothic_accessories_fix.configuration.fixSimultaneousChanges.tooltip": "Only with the mod Accessories: when several accessories change in the same tick, no bonus is missing and none stays behind."
 }

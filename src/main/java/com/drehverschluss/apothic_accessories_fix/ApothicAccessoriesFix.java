@@ -24,6 +24,7 @@ public class ApothicAccessoriesFix {
     private static void onLoadComplete(FMLLoadCompleteEvent event) {
         event.enqueueWork(() -> {
             AccessoryItems.init();
+            AttributeFixes.init();
             // Apotheosis adds its own LOW listener during common setup. Listeners of the same priority run in the order
             // they were added, so adding this one later makes it run right after the one of Apotheosis.
             NeoForge.EVENT_BUS.addListener(EventPriority.LOW, AccessoryEffects::onIncomingDamage);

@@ -22,6 +22,9 @@ Apotheosis runs most gem and affix effects only for the items in your hands and 
 any other accessory, only the attribute bonuses work; damage reduction, on-hit and when-hit effects and protection are
 lost. With this mod they work there exactly like they do on armor, no more and no less.
 
+It also fixes two bugs with the attribute bonuses: the same bonus on two rings only counted once, and with Accessories
+bonuses could go missing or stay behind.
+
 ## Screenshots
 
 <!-- Screenshots will be added later. -->
@@ -37,6 +40,16 @@ accessories right next to it, with the same calls to the gems and affixes, so va
 - **Every item counts once**, and everything Apotheosis already handles itself (hands and armor) is left alone.
 - **Cheap:** mobs without accessory slots are skipped right away.
 - If the slots of some mod can't be read, they are turned off with one message in the log and the game keeps running.
+
+The two fixes for attribute bonuses add no bonuses and change no values:
+
+- **Equal bonuses:** Apotheosis gives a bonus the same id in both ring slots, and Minecraft only counts each id once. From
+  the second slot of a type on, I add the slot to the id. Only bonuses from Apotheosis gems and affixes are touched.
+- **Simultaneous changes:** when several slots change in the same tick, Accessories only keeps the bonuses of the first
+  slot for each attribute. I make it keep all of them.
+
+If a new version of Apothic Attributes or Accessories no longer fits one of these fixes, that fix turns itself off with a
+message in the log and the game keeps running.
 
 There is no client code and there are no network packets.
 
@@ -66,7 +79,12 @@ There is no client code and there are no network packets.
 - **Protection points** from gems and affixes work on accessories. Apotheosis itself has no gem or affix with them, but
   add-ons can.
 
-Attribute bonuses on accessories already work without this mod, so it leaves them alone. It adds no gems, affixes or
+- **Equal attribute bonuses** on two accessories of the same type count twice, like on two pieces of armor. Two rings with
+  +6 % attack damage each really give both bonuses, and taking one off only removes its own.
+- **With Accessories, no bonus goes missing or stays behind** when several accessories change at once, e.g. when you join,
+  respawn or empty several slots in the same tick.
+
+Apart from these two fixes, attribute bonuses on accessories already work without this mod. It adds no gems, affixes or
 data of its own.
 
 Good to know, because it works like this on armor too:
@@ -85,8 +103,10 @@ Common config `config/apothic_accessories_fix-common.toml`. The server's file co
 | `effects` | `damageReduction` | Damage reduction on accessories (default `true`) |
 | `effects` | `hitEffects` | Effects on accessories that trigger when the wearer hits something or gets hit (default `true`) |
 | `effects` | `damageProtection` | Protection points on accessories (default `true`) |
+| `attributes` | `stackEqualBonuses` | The same gem or affix bonus on two accessories of the same type counts twice (default `true`, needs a restart) |
+| `attributes` | `fixSimultaneousChanges` | With Accessories: no bonus is missing or stays behind when several accessories change at once (default `true`, needs a restart) |
 
-Attribute bonuses always work, no matter what is set here.
+Attribute bonuses themselves always work, no matter what is set here.
 
 ## Data-driven customization
 
@@ -98,7 +118,10 @@ and which accessory categories a gem works on.
 - **Apothic Compats** adds the accessory categories and slots for Apotheosis, so this is the mod you want next to mine.
   It needs Curios.
 - **Curios** alone works.
-- **Accessories** works through its Compatibility Layer together with Curios.
+- **Accessories** works through its Compatibility Layer together with Curios. The fix for simultaneous changes helps every
+  accessory, not only the ones with gems or affixes.
+- **Attribute screens** like the one of Apothic Attributes show the right values for players without the mod too. Only the
+  item icon next to a bonus from the second slot on is missing for them.
 - **Apothic Attributes** keeps handling the attribute bonuses on accessories. Other mods that register their own slots
   with it are supported too.
 
@@ -106,10 +129,11 @@ and which accessory categories a gem works on.
 
 | Package | Content |
 |---|---|
-| `com.drehverschluss.apothic_accessories_fix` | `ApothicAccessoriesFix` (entry point), `Config`, `AccessoryEffects` (the calls to gems and affixes) |
+| `com.drehverschluss.apothic_accessories_fix` | `ApothicAccessoriesFix` (entry point), `Config`, `AccessoryEffects` (the calls to gems and affixes), `AttributeFixes` (the two fixes for attribute bonuses), `OptionalMixinPlugin` (checks whether they fit) |
 | `slots` | `AccessoryItems` finds the accessories that count |
 | `compat.curios` | Reads the Curios slots; only loaded when Curios is installed |
 | `mixin` | Hooks into the same two vanilla methods as Apotheosis (hit effects, protection points) |
+| `mixin.optional` | The two fixes for attribute bonuses; the game also starts if they don't fit |
 
 ## Development
 
@@ -133,7 +157,8 @@ With a `local.properties` (see [local.properties.example](local.properties.examp
 1. `runClient` with the mods from the table above in `libs/test/`, survival mode.
 2. Put a Molten Breach gem into a ring, wear it and compare `/damage @s 10 minecraft:on_fire` with and without the ring.
 3. Put the ring into a cosmetic slot: it no longer helps.
-4. Switch the options in the config off one by one.
+4. Wear two rings with the same affix: both bonuses count. Take one off: only its own bonus is gone.
+5. Switch the options in the config off one by one.
 
 ## License and credits
 
