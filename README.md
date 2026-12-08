@@ -1,8 +1,6 @@
-<!-- Logo will be added later:
 <p align="center">
   <img src="src/main/resources/apothic_accessories_fix.png" alt="Apothic Accessories Fix" width="160">
 </p>
--->
 
 <h1 align="center">Apothic Accessories Fix</h1>
 
@@ -25,9 +23,15 @@ lost. With this mod they work there exactly like they do on armor, no more and n
 It also fixes two bugs with the attribute bonuses: the same bonus on two rings only counted once, and with Accessories
 bonuses could go missing or stay behind.
 
-## Screenshots
+I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curseforge.com/minecraft/modpacks/immersiverpg-minecolonies),
+but it works in any pack with Apotheosis and Apothic Compats.
 
-<!-- Screenshots will be added later. -->
+- Wiki: [github.com/Drehverschluss/Apothic_Accessories_Fix/wiki](https://github.com/Drehverschluss/Apothic_Accessories_Fix/wiki)
+- Bug reports and suggestions: [issue tracker](https://github.com/Drehverschluss/Apothic_Accessories_Fix/issues)
+
+<!-- Uncomment when the project is live:
+- CurseForge: [curseforge.com/minecraft/mc-mods/apothic-accessories-fix](https://www.curseforge.com/minecraft/mc-mods/apothic-accessories-fix)
+-->
 
 ## How it works
 
@@ -74,11 +78,10 @@ There is no client code and there are no network packets.
 
 - **Damage reduction** from gems and affixes works on accessories. A perfect Molten Breach gem in a ring takes 10 % off
   fire damage.
-- **On-hit and when-hit effects** work on accessories, in melee and with projectiles. A gem in a ring can poison your
-  target or give you a buff when you get hit.
+- **On-hit and when-hit effects** work on accessories, in melee and with projectiles. If your pack has a gem with such a
+  bonus for rings, it can slow your target or give you a buff when you get hit.
 - **Protection points** from gems and affixes work on accessories. Apotheosis itself has no gem or affix with them, but
   add-ons can.
-
 - **Equal attribute bonuses** on two accessories of the same type count twice, like on two pieces of armor. Two rings with
   +6 % attack damage each really give both bonuses, and taking one off only removes its own.
 - **With Accessories, no bonus goes missing or stays behind** when several accessories change at once, e.g. when you join,
@@ -86,6 +89,9 @@ There is no client code and there are no network packets.
 
 Apart from these two fixes, attribute bonuses on accessories already work without this mod. It adds no gems, affixes or
 data of its own.
+
+**Which gems have such effects on accessories?** Out of the box, Apothic Compats only gives accessories attribute bonuses,
+with one exception: Molten Breach. Everything else comes from the datapacks of your modpack or from add-ons.
 
 Good to know, because it works like this on armor too:
 
@@ -111,7 +117,7 @@ Attribute bonuses themselves always work, no matter what is set here.
 ## Data-driven customization
 
 The mod has no data files. Change the gems and affixes themselves with a datapack for Apotheosis, e.g. values, cooldowns
-and which accessory categories a gem works on.
+and which accessory categories a gem works on. That is also how you give a gem an on-hit effect for rings.
 
 ## Mod compatibility
 
@@ -119,11 +125,21 @@ and which accessory categories a gem works on.
   It needs Curios.
 - **Curios** alone works.
 - **Accessories** works through its Compatibility Layer together with Curios. The fix for simultaneous changes helps every
-  accessory, not only the ones with gems or affixes.
+  accessory, not only the ones with gems or affixes. The bug is in Accessories itself (checked with `1.1.0-beta.54`).
 - **Attribute screens** like the one of Apothic Attributes show the right values for players without the mod too. Only the
   item icon next to a bonus from the second slot on is missing for them.
 - **Apothic Attributes** keeps handling the attribute bonuses on accessories. Other mods that register their own slots
   with it are supported too.
+
+Known limits:
+
+- Spells from Spell Engine don't trigger on-hit effects. This is the same for gems in armor.
+- Only slots that are registered with Apothic Attributes count.
+- If a mod adds one Apotheosis category for several slot types, the first slots of these types still share one id, so
+  equal bonuses in them count once. Apothic Compats has no such category.
+- Players without the mod don't see the item icon next to bonuses from the second slot on (see above).
+- The two fixes for attribute bonuses turn themselves off if they don't fit the installed version of Apothic Attributes
+  or Accessories.
 
 ## Project layout
 
@@ -162,7 +178,7 @@ With a `local.properties` (see [local.properties.example](local.properties.examp
 
 ## License and credits
 
-MIT, see [LICENSE](LICENSE) (also included in the jar).
+MIT, see [LICENSE](LICENSE) (also included in the jar). Details on all mods it works with are in [CREDITS.md](CREDITS.md).
 
 - Made for [Apotheosis](https://github.com/Shadows-of-Fire/Apotheosis) by Shadows_of_Fire.
 - Apothic Accessories Fix is an unofficial companion and not affiliated with any of these mods.

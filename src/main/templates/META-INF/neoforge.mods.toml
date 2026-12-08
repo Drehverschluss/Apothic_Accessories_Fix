@@ -14,8 +14,11 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 displayURL="https://github.com/Drehverschluss/Apothic_Accessories_Fix"
+logoFile="${mod_id}.png"
+logoBlur=true
 authors="${mod_authors}"
-description="${mod_description}"
+credits="Made for Apotheosis and Apothic Attributes by Shadows_of_Fire. No code or assets of other mods are copied or bundled. See CREDITS.md in the source repository."
+description='''${mod_description}'''
 
 [[dependencies.${mod_id}]]
     modId="neoforge"
