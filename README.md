@@ -27,11 +27,8 @@ I built it mainly for my modpack [ImmersiveRPG & MineColonies](https://www.curse
 but it works in any pack with Apotheosis and Apothic Compats.
 
 - Wiki: [github.com/Drehverschluss/Apothic_Accessories_Fix/wiki](https://github.com/Drehverschluss/Apothic_Accessories_Fix/wiki)
-- Bug reports and suggestions: [issue tracker](https://github.com/Drehverschluss/Apothic_Accessories_Fix/issues)
-
-<!-- Uncomment when the project is live:
 - CurseForge: [curseforge.com/minecraft/mc-mods/apothic-accessories-fix](https://www.curseforge.com/minecraft/mc-mods/apothic-accessories-fix)
--->
+- Bug reports and suggestions: [issue tracker](https://github.com/Drehverschluss/Apothic_Accessories_Fix/issues)
 
 ## How it works
 
@@ -125,7 +122,8 @@ and which accessory categories a gem works on. That is also how you give a gem a
   It needs Curios.
 - **Curios** alone works.
 - **Accessories** works through its Compatibility Layer together with Curios. The fix for simultaneous changes helps every
-  accessory, not only the ones with gems or affixes. The bug is in Accessories itself (checked with `1.1.0-beta.54`).
+  accessory, not only the ones with gems or affixes. The bug is in
+  Accessories itself (checked with `1.1.0-beta.54`, [reported here](https://github.com/wisp-forest/accessories/issues/430)).
 - **Attribute screens** like the one of Apothic Attributes show the right values for players without the mod too. Only the
   item icon next to a bonus from the second slot on is missing for them.
 - **Apothic Attributes** keeps handling the attribute bonuses on accessories. Other mods that register their own slots
